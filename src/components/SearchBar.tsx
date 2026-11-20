@@ -1,44 +1,45 @@
+import type { FormEvent } from 'react'
+
 interface Props {
   palavra: string
   loading: boolean
   onChange: (valor: string) => void
-  onBuscar: () => void
+  onBuscar: (termo?: string) => void | Promise<void>
 }
 
-const sugestoes = [
-  'sistema', 'software', 'computador', 'notebook',
-  'servidor', 'internet', 'rede', 'impressora',
-  'licença', 'suporte', 'manutenção', 'equipamento',
-  'tecnologia', 'informática', 'digital', 'automatização',
-  'monitoramento', 'infraestrutura', 'comunicação', 'dados'
-]
+const sugestoes = ['Computadores', 'Software', 'Suporte técnico', 'Rede']
 
 export function SearchBar({ palavra, loading, onChange, onBuscar }: Props) {
-  return (
-    <div>
-      <div style={{ display: 'flex', gap: '12px' }}>
-        <input
-          className="input-busca"
-          type="text"
-          placeholder="Ex: sistema, software, computador..."
-          value={palavra}
-          onChange={(e) => onChange(e.target.value)}
-          onKeyDown={(e) => e.key === 'Enter' && onBuscar()}
-        />
-        <button className="buscar-btn" onClick={onBuscar} disabled={loading}>
-          {loading ? '⏳ Buscando...' : '🔍 Buscar'}
-        </button>
-      </div>
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    void onBuscar()
+  }
 
-      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '16px' }}>
-        {sugestoes.map((s) => (
-          <span
-            key={s}
-            className={`tag ${palavra === s ? 'active' : ''}`}
-            onClick={() => onChange(s)}
-          >
-            {s}
-          </span>
+  return (
+    <div className="search-content">
+      <form className="search-form" onSubmit={handleSubmit} role="search">
+        <label className="sr-only" htmlFor="termo-busca">O que sua empresa oferece?</label>
+        <svg className="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <input
+          id="termo-busca"
+          className="search-input"
+          type="search"
+          placeholder="Ex.: computadores, software"
+          value={palavra}
+          onChange={(event) => onChange(event.target.value)}
+          autoComplete="off"
+          enterKeyHint="search"
+        />
+        <button className="search-button" type="submit" disabled={loading || !palavra.trim()}>
+          {loading ? <><span className="button-spinner" aria-hidden="true" /> Buscando</> : 'Buscar'}
+        </button>
+      </form>
+      <div className="suggestions">
+        <span className="suggestions-label">Tente:</span>
+        {sugestoes.map((sugestao) => (
+          <button className="suggestion-chip" key={sugestao} type="button" onClick={() => void onBuscar(sugestao)} disabled={loading}>
+            {sugestao}
+          </button>
         ))}
       </div>
     </div>

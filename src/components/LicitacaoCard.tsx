@@ -1,13 +1,5 @@
-interface Licitacao {
-  id: string
-  objeto: string
-  orgao: string
-  valor: number
-  prazo: string
-  nota: number
-  justificativa: string
-  palavrasChave: string[]
-}
+import type { Licitacao } from '../services/api'
+import { estaAberta, lerData, temAnalise } from '../utils/licitacao'
 
 interface Props {
   licitacao: Licitacao
@@ -15,61 +7,69 @@ interface Props {
   onToggle: () => void
 }
 
-function getNotaColor(nota: number) {
-  if (nota >= 7) return '#00ff88'
-  if (nota >= 4) return '#ffaa00'
-  return '#ff4466'
+function formatarValor(valor: number) {
+  if (!Number.isFinite(valor) || valor <= 0) return 'Valor não informado'
+  return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(valor)
+}
+
+function formatarData(data: Date) {
+  return new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' }).format(data)
+}
+
+function getNivel(nota: number) {
+  if (nota >= 7) return { texto: 'Alta aderência', classe: 'alta' }
+  if (nota >= 4) return { texto: 'Aderência média', classe: 'media' }
+  return { texto: 'Baixa aderência', classe: 'baixa' }
 }
 
 export function LicitacaoCard({ licitacao: lic, expandido, onToggle }: Props) {
+  const detalhesId = `analise-${lic.id.replace(/[^a-zA-Z0-9_-]/g, '')}`
+  const data = lerData(lic.prazo)
+  const aberta = estaAberta(lic)
+  const analisada = temAnalise(lic)
+  const nivel = getNivel(lic.nota)
+
+  let status = 'Prazo não informado'
+  if (data) status = aberta ? `Aberta até ${formatarData(data)}` : `Encerrada em ${formatarData(data)}`
+
   return (
-    <div className="card" onClick={onToggle}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px' }}>
-        <div style={{ flex: 1 }}>
-          <div style={{ fontSize: '13px', color: '#c8aa6e', letterSpacing: '2px', marginBottom: '6px' }}>
-            {lic.orgao}
-          </div>
-          <div style={{ fontSize: '17px', fontWeight: 600, lineHeight: 1.5, color: '#e8e0d0' }}>
-            {lic.objeto}
-          </div>
-          <div style={{ display: 'flex', gap: '20px', marginTop: '12px', fontSize: '15px', color: '#c8aa6e' }}>
-            <span>💰 R$ {lic.valor?.toLocaleString('pt-BR')}</span>
-            <span>📅 {new Date(lic.prazo).toLocaleDateString('pt-BR')}</span>
-          </div>
+    <article className={`opportunity-card ${expandido ? 'is-expanded' : ''} ${aberta ? '' : 'is-closed'} ${analisada ? '' : 'sem-nota'}`}>
+      <div className="opportunity-main">
+        <div className="opportunity-meta">
+          <span className={`status-pill ${aberta ? 'is-open' : ''}`}>{status}</span>
+          <span className="org-name">{lic.orgao || 'Órgão público'}</span>
         </div>
-        <div style={{ textAlign: 'center', minWidth: '60px' }}>
-          <div className="nota-badge" style={{ color: getNotaColor(lic.nota) }}>
-            {lic.nota}
-          </div>
-          <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.3)' }}>/10</div>
-        </div>
+        <h3>{lic.objeto || 'Objeto não informado'}</h3>
+        <p className="opportunity-value">{formatarValor(lic.valor)}</p>
+
+        {analisada ? (
+          <>
+            <button className="analysis-toggle" type="button" aria-expanded={expandido} aria-controls={detalhesId} onClick={onToggle}>
+              {expandido ? 'Ocultar análise' : 'Ver análise da IA'}
+              <span aria-hidden="true" className={expandido ? 'chevron is-open' : 'chevron'}>⌄</span>
+            </button>
+            {expandido && (
+              <div className="analysis-details" id={detalhesId}>
+                <p className="analysis-copy">{lic.justificativa}</p>
+                {lic.palavrasChave?.length > 0 && (
+                  <ul className="keyword-list" aria-label="Palavras-chave">
+                    {lic.palavrasChave.map((palavra) => <li key={palavra}>{palavra}</li>)}
+                  </ul>
+                )}
+              </div>
+            )}
+          </>
+        ) : (
+          <p className="analysis-missing">Análise da IA indisponível para este item.</p>
+        )}
       </div>
 
-      {expandido && (
-        <div style={{ marginTop: '20px', paddingTop: '20px', borderTop: '1px solid rgba(255,255,255,0.15)' }}>
-          <p style={{ fontSize: '16px', color: '#e8e0d0', lineHeight: 1.7, margin: '0 0 16px' }}>
-            🤖 {lic.justificativa}
-          </p>
-          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-            {lic.palavrasChave?.map((p) => (
-              <span key={p} style={{
-                background: 'rgba(200,170,110,0.12)',
-                border: '1px solid rgba(200,170,110,0.35)',
-                color: '#c8aa6e',
-                padding: '3px 10px',
-                borderRadius: '20px',
-                fontSize: '13px',
-              }}>
-                {p}
-              </span>
-            ))}
-          </div>
+      {analisada && (
+        <div className={`relevance relevance--${nivel.classe}`} aria-label={`Nota ${lic.nota} de 10, ${nivel.texto}`}>
+          <span className="relevance-score">{lic.nota}<small>/10</small></span>
+          <span className="relevance-level">{nivel.texto}</span>
         </div>
       )}
-
-      <div style={{ marginTop: '12px', fontSize: '13px', color: 'rgba(255,255,255,0.3)', textAlign: 'right' }}>
-        {expandido ? '▲ fechar' : '▼ ver análise da IA'}
-      </div>
-    </div>
+    </article>
   )
 }
