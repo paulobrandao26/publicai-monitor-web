@@ -13,7 +13,7 @@ interface Props {
   largura?: string
 }
 
-export function Janela({ titulo, icone, children, rodape, onFechar, largura = '72rem' }: Props) {
+export function Janela({ titulo, icone, children, rodape, onFechar, largura = '84rem' }: Props) {
   const [maximizada, setMaximizada] = useState(false)
   const [recolhida, setRecolhida] = useState(false)
 
