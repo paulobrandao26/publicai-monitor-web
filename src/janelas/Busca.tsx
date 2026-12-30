@@ -4,6 +4,7 @@ import { Carga } from '../components/Carga'
 import { Dialogo } from '../components/Dialogo'
 import { Janela } from '../components/Janela'
 import { Icone } from '../components/Icone'
+import { Pergunte } from '../components/Pergunte'
 import { Tabela } from '../components/Tabela'
 import { buscarLicitacoes, mensagemDeErro, salvarPerfil, type Filtros, type Licitacao, type Perfil } from '../services/api'
 import { ESTADOS } from '../utils/estados'
@@ -34,6 +35,7 @@ export function Busca({ perfil, estadoPadrao, campoRef, onSalvo, onFechar }: Pro
   const [erro, setErro] = useState('')
   const [resultado, setResultado] = useState<Resultado>({ tipo: 'vazio' })
   const [aberto, setAberto] = useState<Aberto>(null)
+  const [foco, setFoco] = useState<Licitacao | null>(null)
 
   // No celular o resultado fica embaixo do formulário: desce até ele sozinho.
   const painel = useRef<HTMLDivElement>(null)
@@ -99,7 +101,9 @@ export function Busca({ perfil, estadoPadrao, campoRef, onSalvo, onFechar }: Pro
     <>
       <Janela titulo="Busca e alertas de licitações" icone="lupa" onFechar={onFechar}
         rodape={<><span>{situacao}</span><span className="so-largo">Fonte: PNCP, pregões eletrônicos e dispensas</span></>}>
-        <div className="colunas">
+        {foco && <Pergunte licitacao={foco} onVoltar={() => setFoco(null)} />}
+        {/* Só escondida: ao voltar, a busca e a lista estão como a pessoa deixou */}
+        <div className="colunas" hidden={foco !== null}>
           <form className="filtros" onSubmit={(e) => void buscar(e)}>
             <label>Segmento
               <select className="campo" value={segmento} onChange={(e) => escolherSegmento(e.target.value)}>
@@ -146,7 +150,7 @@ export function Busca({ perfil, estadoPadrao, campoRef, onSalvo, onFechar }: Pro
             {resultado.tipo === 'buscando' && <div className="campo aguardando"><Carga texto="Procurando licitações e dando as notas…" /></div>}
             {resultado.tipo === 'erro' && <div className="campo aguardando"><Icone nome="aviso" grande /><p>{resultado.texto}</p></div>}
             {resultado.tipo === 'pronto' && (resultado.licitacoes.length > 0
-              ? <Tabela key={resultado.vez} licitacoes={resultado.licitacoes} />
+              ? <Tabela key={resultado.vez} licitacoes={resultado.licitacoes} onPerguntar={setFoco} />
               : <div className="campo aguardando"><Icone nome="pasta" grande /><p>Nenhuma licitação aberta com esses filtros. Tente palavras mais gerais, outro estado ou tire o valor mínimo.</p></div>)}
           </div>
         </div>

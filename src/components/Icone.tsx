@@ -1,6 +1,6 @@
-import { Bell, Check, FolderOpen, Search, SlidersHorizontal, TriangleAlert } from 'lucide-react'
+import { Bell, Check, FileSearch, FolderOpen, Search, SlidersHorizontal, TriangleAlert } from 'lucide-react'
 
-const ICONES = { lupa: Search, certo: Check, aviso: TriangleAlert, sino: Bell, pasta: FolderOpen, ajuste: SlidersHorizontal }
+const ICONES = { lupa: Search, certo: Check, aviso: TriangleAlert, sino: Bell, pasta: FolderOpen, ajuste: SlidersHorizontal, edital: FileSearch }
 export type NomeIcone = keyof typeof ICONES
 
 /** Ícone em um botão colorido e macio. A cor de cada um vem do CSS. */

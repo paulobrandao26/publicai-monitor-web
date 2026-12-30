@@ -1,8 +1,9 @@
 import { useState } from 'react'
+import { MessageCircleQuestion } from 'lucide-react'
 import { motion } from 'motion/react'
 import type { Licitacao } from '../services/api'
 import { reais } from '../utils/formato'
-import { lerData } from '../utils/licitacao'
+import { lerCompra, lerData } from '../utils/licitacao'
 import { Nota } from './Nota'
 
 function prazo(lic: Licitacao) {
@@ -10,7 +11,7 @@ function prazo(lic: Licitacao) {
   return data ? data.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) : '—'
 }
 
-export function Tabela({ licitacoes }: { licitacoes: Licitacao[] }) {
+export function Tabela({ licitacoes, onPerguntar }: { licitacoes: Licitacao[]; onPerguntar: (l: Licitacao) => void }) {
   const [escolhida, setEscolhida] = useState(licitacoes[0]?.id)
   const atual = licitacoes.find((l) => l.id === escolhida) ?? licitacoes[0]
   const mostraAviso = licitacoes.some((l) => l.avisada !== undefined)
@@ -44,7 +45,10 @@ export function Tabela({ licitacoes }: { licitacoes: Licitacao[] }) {
           <p className="detalhe-codigo">Código {atual.id}</p>
           <p className="detalhe-objeto">{atual.objeto}</p>
           <p>{atual.nota === null ? 'A IA não conseguiu dar nota para esta.' : <><b>Nota {atual.nota} de 10.</b> {atual.justificativa}</>}</p>
-          {atual.link && <a className="botao" href={atual.link} target="_blank" rel="noreferrer">Abrir no portal do governo</a>}
+          <div className="detalhe-botoes">
+            {lerCompra(atual.id) && <button type="button" className="botao is-principal" onClick={() => onPerguntar(atual)}><MessageCircleQuestion />Perguntar sobre este edital</button>}
+            {atual.link && <a className="botao" href={atual.link} target="_blank" rel="noreferrer">Abrir no portal do governo</a>}
+          </div>
         </div>
       )}
     </div>

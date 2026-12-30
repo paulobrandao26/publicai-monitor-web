@@ -168,7 +168,39 @@ input.campo:focus, select.campo:focus, textarea.campo:focus { outline: 0; box-sh
 .detalhe { display: grid; justify-items: start; gap: .5rem; padding: 1rem 1.2rem 1.1rem; border-radius: 1.4rem; box-shadow: var(--alto-p); overflow-wrap: anywhere; }
 .detalhe-codigo { color: var(--tinta-2); font-size: .85rem; font-weight: 600; }
 .detalhe-objeto { max-width: 75ch; font-weight: 700; }
-.detalhe .botao { margin-top: .3rem; color: #2a51d6; }
+.detalhe-botoes { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: .3rem; }
+.detalhe .botao:not(.is-principal), .foco-resumo .botao { color: #2a51d6; }
+.botao svg { flex: none; width: 1.2rem; height: 1.2rem; }
+.detalhe .botao, .foco .botao { gap: .55rem; }
+
+/* Só a licitação escolhida, com as perguntas sobre o edital */
+.foco { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; min-width: 0; }
+.foco-resumo { display: grid; align-content: start; justify-items: start; gap: .9rem; min-width: 0; overflow-wrap: anywhere; }
+.foco-nota { display: flex; align-items: center; gap: 1rem; font-weight: 600; }
+.foco-nota .nota { flex: none; }
+.foco-objeto { font-weight: 700; }
+.foco-resumo .ficha { width: 100%; padding: .5rem 0; border-block: 1.5px solid #cbd5e8; }
+.conversa { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto; gap: .8rem; min-width: 0; padding: .9rem; border: 1.5px solid var(--contorno); border-radius: 1.4rem; box-shadow: var(--alto-p); }
+.conversa-lista { min-height: 16rem; padding: 1rem; border-radius: 1.1rem; box-shadow: var(--baixo); overflow-wrap: anywhere; }
+.conversa-inicio { display: grid; justify-items: center; align-content: center; gap: .8rem; min-height: 100%; text-align: center; }
+.conversa-inicio h2 { font-size: 1.3rem; font-weight: 800; }
+.conversa-inicio > p { max-width: 28rem; }
+.sugestoes { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin-top: .4rem; }
+.conversa-lista ol, .conversa-lista li, .balao-resposta, .fontes { display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+.conversa-lista ol { gap: 1.4rem; }
+.balao-pergunta { justify-self: end; max-width: 85%; padding: .6rem 1rem; border-radius: 1.1rem 1.1rem .3rem 1.1rem; background: var(--vivo); color: #fff; font-weight: 700; }
+.balao-resposta { justify-self: start; width: min(100%, 46rem); padding: .9rem 1.1rem; border-radius: 1.1rem 1.1rem 1.1rem .3rem; background: var(--base); box-shadow: var(--alto-p), inset 0 0 0 1px #cbd5e8; }
+.resposta-texto { font-weight: 600; white-space: pre-line; }
+.fontes { gap: .5rem; padding-top: .7rem; border-top: 1.5px solid #cbd5e8; font-size: .9rem; }
+.fontes details { border-radius: .8rem; box-shadow: var(--baixo-p); }
+.fontes summary { display: flex; align-items: center; gap: .5rem; min-height: 2.6rem; padding: .3rem .8rem; color: #2a51d6; font-weight: 700; cursor: pointer; }
+.fontes summary svg { flex: none; width: 1.1rem; height: 1.1rem; }
+.fontes summary span { flex: 1; min-width: 0; overflow: hidden; color: var(--tinta-2); font-weight: 500; text-align: right; text-overflow: ellipsis; white-space: nowrap; }
+.fontes details p { padding: .2rem .9rem .8rem; white-space: pre-line; }
+.nao-lidos, .conversa-aviso { color: var(--tinta-2); font-size: .85rem; font-weight: 600; }
+.conversa-campo { display: flex; gap: .7rem; }
+.conversa-campo .campo { flex: 1; min-width: 0; }
+.conversa-campo .botao { flex: none; width: 3.4rem; padding: 0; }
 
 /* Mostrador da nota */
 .nota { position: relative; display: block; width: 4.1rem; height: 4.1rem; --cor: #d2265f; }
@@ -224,7 +256,7 @@ dialog::backdrop { background: rgb(200 210 232 / .65); backdrop-filter: blur(6px
   .area { grid-template-rows: minmax(0, 1fr); overflow: hidden; }
   .area > .janela, .area > .contents > .janela { display: flex; flex-direction: column; max-height: 100%; }
   .area .corpo { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; }
-  .area .corpo:has(.colunas) { overflow: hidden; }
+  .area .corpo:has(.colunas), .area .corpo:has(.foco) { overflow: hidden; }
   .is-max .corpo, .is-max .colunas, .is-max .corpo > .painel-resultado { flex: 1; }
   .titulo, .rodape { flex: none; }
   .corpo > .painel-resultado { min-height: min(34rem, 66dvh); }
@@ -234,6 +266,10 @@ dialog::backdrop { background: rgb(200 210 232 / .65); backdrop-filter: blur(6px
   .colunas > .filtros { gap: .7rem; min-height: 0; padding: .8rem .9rem 0; border: 1.5px solid var(--contorno); border-radius: 1.4rem; overflow-y: auto; }
   .colunas > .filtros .campo:not(.caixa-estados) { min-height: 2.65rem; padding-block: .5rem; }
   .colunas > .filtros > .botoes { flex-wrap: nowrap; position: sticky; bottom: 0; z-index: 1; gap: .6rem; margin: 0 -.9rem; padding: .7rem .9rem .8rem; border-top: 1.5px solid #cbd5e8; background: var(--base); }
+  .foco { flex: 1 1 auto; grid-template-columns: 24rem minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); height: min(44rem, 74dvh); min-height: 0; }
+  .foco-resumo { padding: .9rem; border: 1.5px solid var(--contorno); border-radius: 1.4rem; overflow-y: auto; }
+  .conversa { min-height: 0; }
+  .conversa-lista { min-height: 0; overflow-y: auto; }
   .resultado { grid-template-rows: minmax(0, 1fr) auto; }
   .grade-rolagem { height: 0; min-height: 100%; overflow-y: auto; }
   .detalhe { max-height: 13rem; overflow-y: auto; }

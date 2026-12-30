@@ -26,6 +26,21 @@ export interface Licitacao {
   avisada?: boolean
 }
 
+/** Endereço de uma licitação no PNCP. */
+export interface Compra {
+  cnpj: string
+  ano: string
+  sequencial: number
+}
+
+export interface RespostaEdital {
+  encontrou: boolean
+  resposta: string
+  /** `pagina` é null em arquivo Word, que não tem página fixa. */
+  fontes: { arquivo: string; pagina: number | null; texto: string }[]
+  arquivos: { nome: string; situacao: 'lido' | 'escaneado' | 'formato_nao_suportado' | 'grande_demais' | 'falhou' }[]
+}
+
 export interface Filtros {
   palavras: string[]
   ufs: string[]
@@ -65,6 +80,10 @@ export async function buscarLicitacoes(f: Filtros): Promise<Licitacao[]> {
     params: { palavra: f.palavras.join(','), uf: f.ufs.join(','), valorMin: f.valorMin ?? undefined, soFederal: f.soFederal },
   })
   return Array.isArray(r.data) ? r.data : []
+}
+
+export async function perguntarAoEdital(c: Compra, pergunta: string): Promise<RespostaEdital> {
+  return (await api.post<RespostaEdital>(`/editais/${c.cnpj}/${c.ano}/${c.sequencial}/perguntas`, { pergunta })).data
 }
 
 export async function buscarOportunidades(perfilId: string): Promise<Licitacao[]> {
