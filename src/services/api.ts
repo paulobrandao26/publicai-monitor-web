@@ -22,6 +22,21 @@ export interface Licitacao {
   nota: number | null
   justificativa: string
   palavrasChave: string[]
+  /** Só vem nas oportunidades do alerta salvo: já foi mandada para a empresa? */
+  avisada?: boolean
+}
+
+export interface Filtros {
+  palavras: string[]
+  ufs: string[]
+  valorMin: number | null
+  soFederal: boolean
+}
+
+export interface StatusServidor {
+  banco: boolean
+  ia: boolean
+  telegram: boolean
 }
 
 export interface DadosPerfil {
@@ -32,6 +47,7 @@ export interface DadosPerfil {
   valorMin: number | null
   valorMax: number | null
   notaMinima: number
+  soFederal: boolean
 }
 
 export interface Perfil extends DadosPerfil {
@@ -40,8 +56,14 @@ export interface Perfil extends DadosPerfil {
   linkTelegram: string | null
 }
 
-export async function buscarLicitacoes(palavra: string, uf: string): Promise<Licitacao[]> {
-  const r = await api.get<Licitacao[]>('/licitacoes/buscar', { params: { palavra, uf: uf || undefined } })
+export async function obterStatus(): Promise<StatusServidor> {
+  return (await api.get<StatusServidor>('/')).data
+}
+
+export async function buscarLicitacoes(f: Filtros): Promise<Licitacao[]> {
+  const r = await api.get<Licitacao[]>('/licitacoes/buscar', {
+    params: { palavra: f.palavras.join(','), uf: f.ufs.join(','), valorMin: f.valorMin ?? undefined, soFederal: f.soFederal },
+  })
   return Array.isArray(r.data) ? r.data : []
 }
 

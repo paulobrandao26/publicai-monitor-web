@@ -4,7 +4,7 @@ Site onde a empresa busca licitações abertas, vê a nota que a IA deu para cad
 
 > A API fica em [publicai-monitor-api](https://github.com/paulobrandao26/publicai-monitor-api), com a explicação de como tudo funciona.
 
-**Feito com:** React, TypeScript e Vite.
+**Feito com:** React, TypeScript, Vite, Tailwind CSS e Motion.
 
 ## Rodar na sua máquina
 
@@ -14,12 +14,12 @@ cp .env.example .env   # aponta para a API local; sem ele, usa a API publicada
 npm run dev
 ```
 
-| Arquivo | O que faz |
+| Pasta ou arquivo | O que faz |
 |---|---|
-| `src/App.tsx` | As duas telas e a barra de baixo |
-| `src/components/Buscar.tsx` | Tela inicial: barra de busca, e cada resposta abre em uma janela |
-| `src/components/Empresa.tsx` | Cadastro da empresa em 4 blocos e conexão com o Telegram |
-| `src/components/Alvo.tsx` | A nota da IA desenhada como um alvo |
+| `src/App.tsx` | Moldura moderna: menu, barra de situação e troca de telas |
+| `src/janelas/` | Uma janela para cada tela: busca, licitações, alertas e configurações |
+| `src/components/` | Peças do visual retrô: janela, diálogo, tabela e ícones em pixel |
+| `src/utils/segmentos.ts` | Palavras-chave prontas de cada ramo |
 | `src/services/api.ts` | Chamadas para a API |
 
 O navegador guarda só o código do perfil. Não há login ainda.
