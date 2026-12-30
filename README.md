@@ -16,9 +16,9 @@ npm run dev
 
 | Pasta ou arquivo | O que faz |
 |---|---|
-| `src/App.tsx` | Moldura moderna: menu, barra de situação e troca de telas |
+| `src/App.tsx` | Menu, barra de situação e troca de telas |
 | `src/janelas/` | Uma janela para cada tela: busca, licitações, alertas e configurações |
-| `src/components/` | Peças do visual retrô: janela, diálogo, tabela e ícones em pixel |
+| `src/components/` | Peças do visual neumórfico: janela, diálogo, lista e mostrador da nota |
 | `src/utils/segmentos.ts` | Palavras-chave prontas de cada ramo |
 | `src/services/api.ts` | Chamadas para a API |
 

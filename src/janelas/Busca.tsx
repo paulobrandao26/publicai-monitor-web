@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState, type FormEvent, type Ref } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type Ref } from 'react'
 import { AnimatePresence } from 'motion/react'
 import { Carga } from '../components/Carga'
 import { Dialogo } from '../components/Dialogo'
 import { Janela } from '../components/Janela'
-import { Pixel } from '../components/Pixel'
+import { Icone } from '../components/Icone'
 import { Tabela } from '../components/Tabela'
 import { buscarLicitacoes, mensagemDeErro, salvarPerfil, type Filtros, type Licitacao, type Perfil } from '../services/api'
 import { ESTADOS } from '../utils/estados'
@@ -97,7 +97,7 @@ export function Busca({ perfil, estadoPadrao, campoRef, onSalvo, onFechar }: Pro
 
   return (
     <>
-      <Janela titulo="Licitalvo - Busca e Alertas de Licitações" icone="lupa" onFechar={onFechar}
+      <Janela titulo="Busca e alertas de licitações" icone="lupa" onFechar={onFechar}
         rodape={<><span>{situacao}</span><span className="so-largo">Fonte: PNCP, pregões eletrônicos e dispensas</span></>}>
         <div className="colunas">
           <form className="filtros" onSubmit={(e) => void buscar(e)}>
@@ -123,31 +123,31 @@ export function Busca({ perfil, estadoPadrao, campoRef, onSalvo, onFechar }: Pro
                   </label>
                 ))}
               </div>
-              <label className="marcar"><input type="checkbox" checked={soFederal} onChange={(e) => setSoFederal(e.target.checked)} />Só órgãos federais</label>
+              <label className="marcar chave"><input type="checkbox" role="switch" checked={soFederal} onChange={(e) => setSoFederal(e.target.checked)} />Só órgãos federais</label>
             </fieldset>
             <fieldset>
               <legend>Avisar por</legend>
               <div className="canais">
-                <label className="marcar"><input type="checkbox" checked readOnly aria-readonly="true" />Telegram</label>
-                <label className="marcar"><input type="checkbox" disabled />WhatsApp (em breve)</label>
-                <label className="marcar"><input type="checkbox" disabled />E-mail (em breve)</label>
+                <label className="marcar chave"><input type="checkbox" role="switch" checked readOnly aria-readonly="true" />Telegram</label>
+                <label className="marcar chave"><input type="checkbox" role="switch" disabled />WhatsApp (em breve)</label>
+                <label className="marcar chave"><input type="checkbox" role="switch" disabled />E-mail (em breve)</label>
               </div>
             </fieldset>
-            {erro && <p className="erro" role="alert"><Pixel nome="aviso" />{erro}</p>}
+            {erro && <p className="erro" role="alert"><Icone nome="aviso" />{erro}</p>}
             <div className="botoes">
-              <button className="b95 is-padrao" type="submit" disabled={resultado.tipo === 'buscando'}>Buscar Licitações</button>
-              <button className="b95" type="button" onClick={() => { if (lerFiltros()) setAberto('cadastro') }}>Salvar Alerta</button>
-              <button className="b95" type="button" onClick={limpar}>Limpar</button>
+              <button className="botao is-principal" type="submit" disabled={resultado.tipo === 'buscando'}>Buscar licitações</button>
+              <button className="botao" type="button" onClick={() => { if (lerFiltros()) setAberto('cadastro') }}>Salvar alerta</button>
+              <button className="botao" type="button" onClick={limpar}>Limpar</button>
             </div>
           </form>
 
           <div className="painel-resultado" ref={painel}>
-            {resultado.tipo === 'vazio' && <div className="campo aguardando"><Pixel nome="pasta" tamanho={48} /><p>Escolha um segmento ou digite as palavras-chave e clique em <b>Buscar Licitações</b>. A IA dá uma nota de 0 a 10 para cada uma.</p></div>}
+            {resultado.tipo === 'vazio' && <div className="campo aguardando"><Icone nome="pasta" grande /><p>Escolha um segmento ou digite as palavras-chave e clique em <b>Buscar licitações</b>. A IA dá uma nota de 0 a 10 para cada uma.</p></div>}
             {resultado.tipo === 'buscando' && <div className="campo aguardando"><Carga texto="Procurando licitações e dando as notas…" /></div>}
-            {resultado.tipo === 'erro' && <div className="campo aguardando"><Pixel nome="aviso" tamanho={48} /><p>{resultado.texto}</p></div>}
+            {resultado.tipo === 'erro' && <div className="campo aguardando"><Icone nome="aviso" grande /><p>{resultado.texto}</p></div>}
             {resultado.tipo === 'pronto' && (resultado.licitacoes.length > 0
               ? <Tabela key={resultado.vez} licitacoes={resultado.licitacoes} />
-              : <div className="campo aguardando"><Pixel nome="pasta" tamanho={48} /><p>Nenhuma licitação aberta com esses filtros. Tente palavras mais gerais, outro estado ou tire o valor mínimo.</p></div>)}
+              : <div className="campo aguardando"><Icone nome="pasta" grande /><p>Nenhuma licitação aberta com esses filtros. Tente palavras mais gerais, outro estado ou tire o valor mínimo.</p></div>)}
           </div>
         </div>
       </Janela>
@@ -158,9 +158,9 @@ export function Busca({ perfil, estadoPadrao, campoRef, onSalvo, onFechar }: Pro
             onFechar={() => setAberto(null)} onSalvo={(p) => { onSalvo(p); setAberto({ salvo: p }) }} />
         )}
         {aberto && typeof aberto === 'object' && (
-          <Dialogo titulo="Notificação — Alerta salvo!" onFechar={() => setAberto(null)}>
+          <Dialogo titulo="Alerta salvo!" onFechar={() => setAberto(null)}>
             <div className="mensagem">
-              <Pixel nome="certo" tamanho={48} />
+              <Icone nome="certo" grande />
               <p>{aberto.salvo.telegramConectado
                 ? 'Alerta ativado! As novidades chegam no seu Telegram todo dia de manhã.'
                 : aberto.salvo.linkTelegram
@@ -168,8 +168,8 @@ export function Busca({ perfil, estadoPadrao, campoRef, onSalvo, onFechar }: Pro
                   : 'Alerta salvo! Os avisos pelo Telegram ainda não estão ligados neste servidor.'}</p>
             </div>
             <div className="botoes">
-              {!aberto.salvo.telegramConectado && aberto.salvo.linkTelegram && <a className="b95 is-padrao" href={aberto.salvo.linkTelegram} target="_blank" rel="noreferrer">Ligar Telegram</a>}
-              <button className="b95" type="button" onClick={() => setAberto(null)}>OK</button>
+              {!aberto.salvo.telegramConectado && aberto.salvo.linkTelegram && <a className="botao is-principal" href={aberto.salvo.linkTelegram} target="_blank" rel="noreferrer">Ligar Telegram</a>}
+              <button className="botao" type="button" onClick={() => setAberto(null)}>OK</button>
             </div>
           </Dialogo>
         )}
@@ -200,7 +200,7 @@ function Cadastro({ perfil, filtros, onFechar, onSalvo }: { perfil: Perfil | nul
   }
 
   return (
-    <Dialogo titulo="Salvar Alerta" onFechar={onFechar}>
+    <Dialogo titulo="Salvar alerta" onFechar={onFechar}>
       <form className="filtros" onSubmit={(e) => void salvar(e)}>
         <label>Nome da empresa
           <input className="campo" value={nome} maxLength={80} autoComplete="organization" onChange={(e) => setNome(e.target.value)} />
@@ -208,17 +208,14 @@ function Cadastro({ perfil, filtros, onFechar, onSalvo }: { perfil: Perfil | nul
         <label>O que ela vende ou faz?
           <textarea className="campo" rows={3} maxLength={600} value={descricao} placeholder="Ex.: vendemos caixas de som e instrumentos para escolas." onChange={(e) => setDescricao(e.target.value)} />
         </label>
-        <label>Avisar quando a nota for
-          <select className="campo" value={notaMinima} onChange={(e) => setNotaMinima(Number(e.target.value))}>
-            <option value={4}>4 ou mais (mais avisos)</option>
-            <option value={6}>6 ou mais</option>
-            <option value={8}>8 ou mais (só as melhores)</option>
-          </select>
+        <label>Avisar a partir da nota {notaMinima}
+          <input className="deslizante" type="range" min={1} max={10} step={1} value={notaMinima} style={{ '--cheio': `${((notaMinima - 1) / 9) * 100}%` } as CSSProperties} onChange={(e) => setNotaMinima(Number(e.target.value))} />
+          <small className="pontas"><span>Mais avisos</span><span>Só as melhores</span></small>
         </label>
-        {erro && <p className="erro" role="alert"><Pixel nome="aviso" />{erro}</p>}
+        {erro && <p className="erro" role="alert"><Icone nome="aviso" />{erro}</p>}
         <div className="botoes">
-          <button className="b95 is-padrao" type="submit" disabled={salvando}>{salvando ? 'Salvando…' : 'Salvar'}</button>
-          <button className="b95" type="button" onClick={onFechar}>Cancelar</button>
+          <button className="botao is-principal" type="submit" disabled={salvando}>{salvando ? 'Salvando…' : 'Salvar'}</button>
+          <button className="botao" type="button" onClick={onFechar}>Cancelar</button>
         </div>
       </form>
     </Dialogo>

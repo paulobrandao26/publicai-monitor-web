@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Carga } from '../components/Carga'
 import { Janela } from '../components/Janela'
-import { Pixel } from '../components/Pixel'
+import { Icone } from '../components/Icone'
 import { Tabela } from '../components/Tabela'
 import { buscarOportunidades, mensagemDeErro, type Licitacao, type Perfil } from '../services/api'
 
@@ -31,13 +31,13 @@ export function Oportunidades({ perfil, onCriar, onFechar }: { perfil: Perfil | 
       rodape={<span>{licitacoes ? `${licitacoes.length} abertas que combinam com o alerta` : 'Pronto'}</span>}>
       <div className="painel-resultado">
         {!perfil ? (
-          <div className="campo aguardando"><Pixel nome="pasta" tamanho={48} /><p>Salve um alerta e as licitações da sua empresa aparecem aqui.</p><button className="b95" type="button" onClick={onCriar}>Criar alerta</button></div>
+          <div className="campo aguardando"><Icone nome="pasta" grande /><p>Salve um alerta e as licitações da sua empresa aparecem aqui.</p><button className="botao" type="button" onClick={onCriar}>Criar alerta</button></div>
         ) : erro ? (
-          <div className="campo aguardando"><Pixel nome="aviso" tamanho={48} /><p>{erro}</p><button className="b95" type="button" onClick={() => void carregar()}>Tentar de novo</button></div>
+          <div className="campo aguardando"><Icone nome="aviso" grande /><p>{erro}</p><button className="botao" type="button" onClick={() => void carregar()}>Tentar de novo</button></div>
         ) : !licitacoes ? (
           <div className="campo aguardando"><Carga texto="Separando o que combina com a empresa…" /></div>
         ) : licitacoes.length === 0 ? (
-          <div className="campo aguardando"><Pixel nome="pasta" tamanho={48} /><p>Nada aberto agora com os filtros do seu alerta.</p></div>
+          <div className="campo aguardando"><Icone nome="pasta" grande /><p>Nada aberto agora com os filtros do seu alerta.</p></div>
         ) : <Tabela licitacoes={licitacoes} />}
       </div>
     </Janela>

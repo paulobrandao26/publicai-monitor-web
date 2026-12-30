@@ -3,6 +3,7 @@ import { motion } from 'motion/react'
 import type { Licitacao } from '../services/api'
 import { reais } from '../utils/formato'
 import { lerData } from '../utils/licitacao'
+import { Nota } from './Nota'
 
 function prazo(lic: Licitacao) {
   const data = lerData(lic.prazo)
@@ -25,14 +26,14 @@ export function Tabela({ licitacoes }: { licitacoes: Licitacao[] }) {
             {licitacoes.map((l, i) => (
               <motion.tr key={l.id} data-escolhida={l.id === atual?.id || undefined} onClick={() => setEscolhida(l.id)}
                 initial={{ opacity: 0, y: -14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 10) * 0.045, duration: 0.22 }}>
-                <td data-nome="Nota"><b className="nota">{l.nota ?? '?'}</b></td>
+                <td data-nome="Nota"><Nota nota={l.nota} /></td>
                 <td data-nome="Órgão">{l.orgao}{l.municipio && <small>{l.municipio}/{l.uf}</small>}</td>
                 <td data-nome="Objeto">
                   <button type="button" aria-pressed={l.id === atual?.id} onClick={() => setEscolhida(l.id)}>{l.objeto}</button>
                 </td>
                 <td data-nome="Valor">{reais(l.valor)}</td>
                 <td data-nome="Prazo">{prazo(l)}</td>
-                {mostraAviso && <td data-nome="Avisado">{l.avisada ? 'Sim' : 'Não'}</td>}
+                {mostraAviso && <td data-nome="Avisado"><span className={l.avisada ? 'selo is-sim' : 'selo'}>{l.avisada ? 'Sim' : 'Não'}</span></td>}
               </motion.tr>
             ))}
           </tbody>
@@ -43,7 +44,7 @@ export function Tabela({ licitacoes }: { licitacoes: Licitacao[] }) {
           <p className="detalhe-codigo">Código {atual.id}</p>
           <p className="detalhe-objeto">{atual.objeto}</p>
           <p>{atual.nota === null ? 'A IA não conseguiu dar nota para esta.' : <><b>Nota {atual.nota} de 10.</b> {atual.justificativa}</>}</p>
-          {atual.link && <a className="b95" href={atual.link} target="_blank" rel="noreferrer">Abrir no portal do governo</a>}
+          {atual.link && <a className="botao" href={atual.link} target="_blank" rel="noreferrer">Abrir no portal do governo</a>}
         </div>
       )}
     </div>

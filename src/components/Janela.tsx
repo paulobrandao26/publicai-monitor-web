@@ -1,10 +1,11 @@
 import { useState, type ReactNode } from 'react'
 import { motion } from 'motion/react'
-import { Pixel, type NomePixel } from './Pixel'
+import { Maximize2, Minimize2, Minus, Plus, X } from 'lucide-react'
+import { Icone, type NomeIcone } from './Icone'
 
 interface Props {
   titulo: string
-  icone: NomePixel
+  icone: NomeIcone
   children: ReactNode
   rodape?: ReactNode
   onFechar: () => void
@@ -28,11 +29,11 @@ export function Janela({ titulo, icone, children, rodape, onFechar, largura = '7
       transition={{ type: 'spring', stiffness: 380, damping: 28 }}
     >
       <div className="titulo" onDoubleClick={() => setMaximizada(!maximizada)}>
-        <Pixel nome={icone} />
+        <Icone nome={icone} />
         <h1>{titulo}</h1>
-        <button type="button" aria-label={recolhida ? 'Restaurar' : 'Minimizar'} onClick={() => setRecolhida(!recolhida)}><i className={recolhida ? 'g-max' : 'g-min'} /></button>
-        <button type="button" className="so-largo" aria-label={maximizada ? 'Tamanho normal' : 'Maximizar'} onClick={() => { setMaximizada(!maximizada); setRecolhida(false) }}><i className={maximizada ? 'g-rest' : 'g-max'} /></button>
-        <button type="button" aria-label="Fechar" onClick={onFechar}><i className="g-x">×</i></button>
+        <button type="button" aria-label={recolhida ? 'Restaurar' : 'Minimizar'} onClick={() => setRecolhida(!recolhida)}>{recolhida ? <Plus /> : <Minus />}</button>
+        <button type="button" className="so-largo" aria-label={maximizada ? 'Tamanho normal' : 'Maximizar'} onClick={() => { setMaximizada(!maximizada); setRecolhida(false) }}>{maximizada ? <Minimize2 /> : <Maximize2 />}</button>
+        <button type="button" className="fechar" aria-label="Fechar" onClick={onFechar}><X /></button>
       </div>
       <div className="corpo" hidden={recolhida}>{children}</div>
       {rodape && !recolhida && <div className="rodape">{rodape}</div>}

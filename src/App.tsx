@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { Bell, FileSearch, LayoutDashboard, Search, Settings } from 'lucide-react'
 import { Ambiente } from './components/Ambiente'
-import { Pixel, type NomePixel } from './components/Pixel'
+import { Icone as IconeTela } from './components/Icone'
 import { Alertas } from './janelas/Alertas'
 import { Busca } from './janelas/Busca'
 import { Configuracoes } from './janelas/Configuracoes'
@@ -11,10 +11,10 @@ import { mensagemDeErro, naoEncontrado, obterPerfil, obterStatus, type Perfil, t
 import { CHAVE_ANIMACOES, CHAVE_ESTADO, CHAVE_PERFIL, gravar, ler } from './utils/guardado'
 
 const TELAS = {
-  painel: { nome: 'Painel', Icone: LayoutDashboard, pixel: 'lupa' },
-  licitacoes: { nome: 'Licitações', Icone: FileSearch, pixel: 'pasta' },
-  alertas: { nome: 'Alertas', Icone: Bell, pixel: 'sino' },
-  configuracoes: { nome: 'Configurações', Icone: Settings, pixel: 'ajuste' },
+  painel: { nome: 'Painel', Icone: LayoutDashboard, icone: 'lupa' },
+  licitacoes: { nome: 'Licitações', Icone: FileSearch, icone: 'pasta' },
+  alertas: { nome: 'Alertas', Icone: Bell, icone: 'sino' },
+  configuracoes: { nome: 'Configurações', Icone: Settings, icone: 'ajuste' },
 } as const
 type Tela = keyof typeof TELAS
 
@@ -90,47 +90,39 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion={animacoes ? 'user' : 'always'}>
-      <div className={`relative isolate flex h-dvh flex-col-reverse overflow-hidden text-slate-200 md:flex-row ${animacoes ? '' : 'sem-animacao'}`}>
+      <div className={`app ${animacoes ? '' : 'sem-animacao'}`}>
         <Ambiente ativo={animacoes} />
 
-        <nav aria-label="Telas" className="flex shrink-0 border-t border-white/10 bg-slate-900/60 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:w-60 md:flex-col md:gap-1 md:border-r md:border-t-0 md:p-4">
-          <p className="mb-6 hidden items-center gap-3 px-2 text-lg font-semibold text-white md:flex">
-            <img src="/favicon.svg" alt="" width="32" height="32" />Licitalvo
-          </p>
+        <nav aria-label="Telas" className="menu">
+          <p className="marca"><img src="/favicon.svg" alt="" width="40" height="40" />Licitalvo</p>
           {(Object.keys(TELAS) as Tela[]).map((id) => {
             const { nome, Icone } = TELAS[id]
             const ativa = tela === id
             return (
-              <a key={id} href={`#${id}`} onClick={() => setFechada(false)} aria-current={ativa ? 'page' : undefined}
-                className={`relative flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-lg px-1 text-xs font-medium outline-offset-[-3px] transition-colors md:min-h-11 md:flex-none md:flex-row md:justify-start md:gap-3 md:px-3 md:text-sm ${ativa ? 'text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white'}`}>
-                {ativa && <motion.span layoutId="ativa" className="absolute inset-0 -z-10 rounded-lg bg-teal-400/15 ring-1 ring-inset ring-teal-300/30" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
-                <Icone className="size-5 shrink-0" aria-hidden="true" />{nome}
+              <a key={id} href={`#${id}`} onClick={() => setFechada(false)} aria-current={ativa ? 'page' : undefined} className={`menu-item menu-item--${id}`}>
+                {ativa && <motion.span layoutId="ativa" className="menu-fundo" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
+                <Icone aria-hidden="true" />{nome}
               </a>
             )
           })}
         </nav>
 
-        <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-          <div className="flex h-14 shrink-0 items-center gap-3 border-b border-white/10 bg-slate-900/40 px-4 backdrop-blur-xl md:px-6">
-            <p className="flex min-w-0 flex-1 items-center gap-2.5 text-sm text-slate-200" role="status">
-              <span className={`relative flex size-2.5 shrink-0 ${status ? 'text-emerald-400' : 'text-amber-300'}`}>
-                <span className="pulso absolute inset-0 rounded-full bg-current opacity-70" /><span className="relative size-2.5 rounded-full bg-current" />
-              </span>
-              <span className="truncate">{!status ? 'Conectando ao servidor…' : monitorando ? 'Monitoramento ativo (PNCP)' : 'Busca ativa (PNCP)'}</span>
+        <div className="conteudo">
+          <div className="topo">
+            <p className="situacao" role="status">
+              <i className={status ? 'luz' : 'luz is-esperando'} aria-hidden="true" />
+              <span>{!status ? 'Conectando ao servidor…' : monitorando ? 'Monitoramento ativo (PNCP)' : 'Busca ativa (PNCP)'}</span>
             </p>
-            <button type="button" onClick={irParaBusca} className="flex h-11 items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 text-sm text-slate-300 transition-colors hover:bg-white/10 hover:text-white">
-              <Search className="size-4" aria-hidden="true" /><span className="hidden sm:inline">Buscar</span><kbd className="hidden font-sans text-xs text-slate-400 lg:inline">Ctrl K</kbd><span className="sr-only sm:hidden">Buscar</span>
-            </button>
-            <a href="#alertas" onClick={() => setFechada(false)} aria-label={pendente ? 'Alertas: falta ligar o Telegram' : 'Alertas'} className="relative grid size-11 place-items-center rounded-lg text-slate-300 transition-colors hover:bg-white/10 hover:text-white">
-              <Bell className="size-5" aria-hidden="true" />
-              {pendente && <span className="absolute right-1.5 top-1.5 grid size-4 place-items-center rounded-full bg-rose-600 text-[.65rem] font-bold text-white">1</span>}
+            <button type="button" className="redondo redondo--busca" onClick={irParaBusca} aria-label="Ir para a busca" title="Ir para a busca (Ctrl K)"><Search aria-hidden="true" /></button>
+            <a className="redondo redondo--sino" href="#alertas" onClick={() => setFechada(false)} aria-label={pendente ? 'Alertas: falta ligar o Telegram' : 'Alertas'}>
+              <Bell aria-hidden="true" />{pendente && <b>1</b>}
             </a>
           </div>
 
           <main className="area">
             {fechada ? (
               <button type="button" className="atalho" onClick={() => setFechada(false)}>
-                <Pixel nome={TELAS[tela].pixel as NomePixel} tamanho={48} />Abrir {TELAS[tela].nome}
+                <IconeTela nome={TELAS[tela].icone} grande />Abrir {TELAS[tela].nome}
               </button>
             ) : (
               <>

@@ -21,7 +21,7 @@ export function Configuracoes({ estado, onEstado, animacoes, onAnimacoes, status
             {ESTADOS.map(([sigla, nome]) => <option key={sigla} value={sigla}>{nome}</option>)}
           </select>
         </label>
-        <label className="marcar"><input type="checkbox" checked={animacoes} onChange={(e) => onAnimacoes(e.target.checked)} />Animações</label>
+        <label className="marcar chave"><input type="checkbox" role="switch" checked={animacoes} onChange={(e) => onAnimacoes(e.target.checked)} />Animações</label>
         <fieldset>
           <legend>Servidor</legend>
           <dl className="ficha">
@@ -30,7 +30,7 @@ export function Configuracoes({ estado, onEstado, animacoes, onAnimacoes, status
             <div><dt>Telegram</dt><dd>{situacao(status?.telegram)}</dd></div>
           </dl>
         </fieldset>
-        <div className="botoes"><button className="b95 is-padrao" type="button" onClick={onFechar}>OK</button></div>
+        <div className="botoes"><button className="botao is-principal" type="button" onClick={onFechar}>OK</button></div>
       </div>
     </Janela>
   )
