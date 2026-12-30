@@ -66,9 +66,9 @@ function App() {
   return (
     <div className="app-shell">
       <header className="topbar">
-        <a className="brand" href="#inicio" aria-label="Licitaí, início">
+        <a className="brand" href="#inicio" aria-label="Licitalvo, início">
           <span className="brand-mark" aria-hidden="true">L</span>
-          <span className="brand-name">Licita<span>í</span></span>
+          <span className="brand-name">Licit<span>alvo</span></span>
         </a>
         <a className="topnav-link" href="#alertas">Criar alerta</a>
       </header>
@@ -149,7 +149,7 @@ function App() {
       </main>
 
       <footer className="footer">
-        <span>Licitaí · dados públicos do PNCP</span>
+        <span>Licitalvo · dados públicos do PNCP</span>
         <a href="#inicio">Voltar ao topo ↑</a>
       </footer>
     </div>
