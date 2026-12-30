@@ -1,8 +1,8 @@
-# Site do monitor de licitações
+# Licitaí · site
 
 Site onde a empresa busca licitações abertas, vê a nota que a IA deu para cada uma e cria um perfil para receber alertas diários no Telegram.
 
-> A API fica em [publicai-monitor-api](https://github.com/paulobrandao26/publicai-monitor-api), com a explicação de como tudo funciona.
+> A API fica em [licitai-api](https://github.com/paulobrandao26/licitai-api), com a explicação de como tudo funciona.
 
 **Feito com:** React, TypeScript e Vite.
 
