@@ -148,3 +148,33 @@
   .how-steps { grid-template-columns: 1fr; }
 }
 .opportunity-card.sem-nota { grid-template-columns: 1fr; }
+
+/* Busca por estado e link do portal */
+.search-uf { min-height: 48px; max-width: 11rem; padding: 0 .75rem; border: 1px solid var(--line); border-radius: 11px; background: var(--surface-2); color: var(--paper); font: inherit; }
+.opportunity-link { margin: .5rem 0 0; font-size: .92rem; }
+.opportunity-link a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-underline-offset: 4px; }
+
+/* Perfil da empresa e alertas */
+.perfil-section { width: var(--wrap); margin: 0 auto; padding: 3rem 0; border-top: 1px solid var(--line); }
+.perfil-section h2 { margin: 0; color: var(--paper); font: 600 1.6rem var(--display); letter-spacing: -.02em; }
+.perfil-intro { max-width: 40rem; margin: .6rem 0 1.5rem; color: var(--text); line-height: 1.6; }
+.perfil-card { padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); line-height: 1.6; }
+.perfil-card h3 { margin: 0 0 .4rem; color: var(--paper); font: 600 1.15rem var(--display); }
+.perfil-card > p { margin: 0; }
+.perfil-form { display: grid; gap: 1.2rem; }
+.perfil-form label, .perfil-campo { display: grid; gap: .4rem; color: var(--paper); font-size: .92rem; font-weight: 500; }
+.perfil-form small { color: var(--muted); font-weight: 400; }
+.perfil-form input, .perfil-form textarea, .perfil-form select { width: 100%; min-height: 48px; padding: .7rem .85rem; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--ink); color: var(--paper); font: inherit; font-size: 1rem; }
+.perfil-form textarea { resize: vertical; }
+.perfil-linha { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: end; }
+.perfil-ufs, .perfil-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.perfil-card .perfil-status { margin: 1rem 0; color: var(--amber); }
+.perfil-card .perfil-status.is-on { color: var(--lime); }
+.perfil-acoes a.search-button { text-decoration: none; }
+.perfil-erro { margin: 0 0 1rem; color: var(--orange); }
+.link-button { min-height: 44px; padding: 0 .5rem; border: 0; background: transparent; color: var(--text); font-size: .92rem; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+@media (max-width: 640px) {
+  .search-uf { flex: 1 1 100%; max-width: none; }
+  .perfil-linha { grid-template-columns: 1fr; }
+}

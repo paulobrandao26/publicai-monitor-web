@@ -1,5 +1,5 @@
 import type { Licitacao } from '../services/api'
-import { estaAberta, lerData, temAnalise } from '../utils/licitacao'
+import { estaAberta, lerData } from '../utils/licitacao'
 
 interface Props {
   licitacao: Licitacao
@@ -7,8 +7,8 @@ interface Props {
   onToggle: () => void
 }
 
-function formatarValor(valor: number) {
-  if (!Number.isFinite(valor) || valor <= 0) return 'Valor não informado'
+function formatarValor(valor: number | null) {
+  if (!valor || valor <= 0) return 'Valor não informado'
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(valor)
 }
 
@@ -26,8 +26,8 @@ export function LicitacaoCard({ licitacao: lic, expandido, onToggle }: Props) {
   const detalhesId = `analise-${lic.id.replace(/[^a-zA-Z0-9_-]/g, '')}`
   const data = lerData(lic.prazo)
   const aberta = estaAberta(lic)
-  const analisada = temAnalise(lic)
-  const nivel = getNivel(lic.nota)
+  const analisada = lic.nota !== null
+  const nivel = getNivel(lic.nota ?? 0)
 
   let status = 'Prazo não informado'
   if (data) status = aberta ? `Aberta até ${formatarData(data)}` : `Encerrada em ${formatarData(data)}`
@@ -37,10 +37,11 @@ export function LicitacaoCard({ licitacao: lic, expandido, onToggle }: Props) {
       <div className="opportunity-main">
         <div className="opportunity-meta">
           <span className={`status-pill ${aberta ? 'is-open' : ''}`}>{status}</span>
-          <span className="org-name">{lic.orgao || 'Órgão público'}</span>
+          <span className="org-name">{lic.orgao || 'Órgão público'}{lic.municipio && ` · ${lic.municipio}/${lic.uf}`}</span>
         </div>
         <h3>{lic.objeto || 'Objeto não informado'}</h3>
         <p className="opportunity-value">{formatarValor(lic.valor)}</p>
+        {lic.link && <p className="opportunity-link"><a href={lic.link} target="_blank" rel="noreferrer">Abrir no portal do governo ↗</a></p>}
 
         {analisada ? (
           <>

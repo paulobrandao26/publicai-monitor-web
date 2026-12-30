@@ -1,7 +1,10 @@
 import type { FormEvent } from 'react'
+import { ESTADOS } from '../utils/estados'
 
 interface Props {
   palavra: string
+  uf: string
+  onUf: (uf: string) => void
   loading: boolean
   onChange: (valor: string) => void
   onBuscar: (termo?: string) => void | Promise<void>
@@ -9,7 +12,7 @@ interface Props {
 
 const sugestoes = ['Computadores', 'Software', 'Suporte técnico', 'Rede']
 
-export function SearchBar({ palavra, loading, onChange, onBuscar }: Props) {
+export function SearchBar({ palavra, uf, onUf, loading, onChange, onBuscar }: Props) {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     void onBuscar()
@@ -30,6 +33,10 @@ export function SearchBar({ palavra, loading, onChange, onBuscar }: Props) {
           autoComplete="off"
           enterKeyHint="search"
         />
+        <label className="sr-only" htmlFor="uf-busca">Estado</label>
+        <select id="uf-busca" className="search-uf" value={uf} onChange={(event) => onUf(event.target.value)}>
+          {ESTADOS.map(([sigla, nome]) => <option key={sigla} value={sigla}>{nome}</option>)}
+        </select>
         <button className="search-button" type="submit" disabled={loading || !palavra.trim()}>
           {loading ? <><span className="button-spinner" aria-hidden="true" /> Buscando</> : 'Buscar'}
         </button>

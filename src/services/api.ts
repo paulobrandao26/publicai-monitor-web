@@ -13,23 +13,67 @@ export interface Licitacao {
   id: string
   objeto: string
   orgao: string
-  valor: number
-  prazo: string
-  nota: number
+  municipio?: string
+  uf?: string
+  valor: number | null
+  prazo: string | null
+  link?: string | null
+  /** null = a IA não conseguiu analisar. */
+  nota: number | null
   justificativa: string
   palavrasChave: string[]
 }
 
-export async function resumirLicitacao(descricao: string): Promise<string> {
-  const response = await api.post<{ resumo: string }>('/licitacoes/resumir', { descricao })
-  return response.data.resumo
+export interface DadosPerfil {
+  nome: string
+  descricao: string
+  palavras: string[]
+  ufs: string[]
+  valorMin: number | null
+  valorMax: number | null
+  notaMinima: number
 }
 
-export async function buscarLicitacoes(palavra: string): Promise<Licitacao[]> {
-  const response = await api.get<Licitacao[]>('/licitacoes/buscar', { params: { palavra } })
-  return Array.isArray(response.data) ? response.data : []
+export interface Perfil extends DadosPerfil {
+  id: string
+  telegramConectado: boolean
+  linkTelegram: string | null
 }
 
-export function isTimeout(erro: unknown) {
-  return axios.isAxiosError(erro) && erro.code === 'ECONNABORTED'
+export async function buscarLicitacoes(palavra: string, uf: string): Promise<Licitacao[]> {
+  const r = await api.get<Licitacao[]>('/licitacoes/buscar', { params: { palavra, uf: uf || undefined } })
+  return Array.isArray(r.data) ? r.data : []
+}
+
+export async function buscarOportunidades(perfilId: string): Promise<Licitacao[]> {
+  const r = await api.get<Licitacao[]>(`/perfis/${perfilId}/oportunidades`)
+  return Array.isArray(r.data) ? r.data : []
+}
+
+export async function salvarPerfil(dados: DadosPerfil, id?: string): Promise<Perfil> {
+  const r = id ? await api.put<Perfil>(`/perfis/${id}`, dados) : await api.post<Perfil>('/perfis', dados)
+  return r.data
+}
+
+export async function obterPerfil(id: string): Promise<Perfil> {
+  return (await api.get<Perfil>(`/perfis/${id}`)).data
+}
+
+export async function apagarPerfil(id: string): Promise<void> {
+  await api.delete(`/perfis/${id}`)
+}
+
+export function naoEncontrado(erro: unknown) {
+  return axios.isAxiosError(erro) && erro.response?.status === 404
+}
+
+/** Transforma o erro em uma frase que a pessoa entende. */
+export function mensagemDeErro(erro: unknown) {
+  if (axios.isAxiosError(erro)) {
+    if (erro.code === 'ECONNABORTED') return 'O servidor demorou demais para responder. Tente de novo em instantes.'
+    if (erro.response?.status === 429) return 'Muitos pedidos seguidos. Espere um minuto e tente de novo.'
+    if (erro.response?.status === 503 && typeof erro.response.data?.message === 'string') return erro.response.data.message as string
+    if (erro.response?.status === 400) return 'Algum campo não foi aceito. Confira os dados e tente de novo.'
+  }
+  return 'Não foi possível falar com o servidor. Confira sua internet e tente de novo.'
 }
