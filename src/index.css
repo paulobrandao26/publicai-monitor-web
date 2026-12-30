@@ -272,7 +272,9 @@ dialog::backdrop { background: rgb(200 210 232 / .65); backdrop-filter: blur(6px
   .conversa-lista { min-height: 0; overflow-y: auto; }
   .resultado { grid-template-rows: minmax(0, 1fr) auto; }
   .grade-rolagem { height: 0; min-height: 100%; overflow-y: auto; }
-  .detalhe { max-height: 13rem; overflow-y: auto; }
+  .detalhe { max-height: 13rem; padding-bottom: 0; overflow-y: auto; }
+  /* Texto longo rola por baixo: os botões ficam sempre à vista */
+  .detalhe-botoes { position: sticky; bottom: 0; justify-self: stretch; margin: 0 -1.2rem; padding: .6rem 1.2rem .9rem; background: var(--base); }
 }
 
 @media (prefers-reduced-motion: reduce) {

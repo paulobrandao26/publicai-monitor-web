@@ -64,7 +64,7 @@ export function Pergunte({ licitacao, onVoltar }: { licitacao: Licitacao; onVolt
           <div><dt>Órgão</dt><dd>{licitacao.orgao}</dd></div>
           {licitacao.municipio && <div><dt>Cidade</dt><dd>{licitacao.municipio}/{licitacao.uf}</dd></div>}
           <div><dt>Valor</dt><dd>{reais(licitacao.valor)}</dd></div>
-          {prazo && <div><dt>Propostas até</dt><dd>{prazo.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}</dd></div>}
+          {prazo && <div><dt>Propostas até</dt><dd>{prazo.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo' })}</dd></div>}
         </dl>
         {licitacao.link && <a className="botao" href={licitacao.link} target="_blank" rel="noreferrer">Abrir no portal do governo</a>}
       </aside>
@@ -75,7 +75,7 @@ export function Pergunte({ licitacao, onVoltar }: { licitacao: Licitacao; onVolt
             <div className="conversa-inicio">
               <Icone nome="edital" grande />
               <h2>Pergunte sobre este edital</h2>
-              <p>A IA lê o edital inteiro e responde mostrando de onde tirou. Comece por uma destas ou escreva a sua.</p>
+              <p>A IA procura no texto do edital e responde mostrando de onde tirou. Comece por uma destas ou escreva a sua.</p>
               <div className="sugestoes">
                 {SUGESTOES.map((s) => <button key={s} type="button" className="botao" onClick={() => void perguntar(s)}>{s}</button>)}
               </div>
