@@ -146,7 +146,16 @@ export function Busca({ perfil, estadoPadrao, campoRef, onSalvo, onFechar }: Pro
           </form>
 
           <div className="painel-resultado" ref={painel}>
-            {resultado.tipo === 'vazio' && <div className="campo aguardando"><Icone nome="pasta" grande /><p>Escolha um segmento ou digite as palavras-chave e clique em <b>Buscar licitações</b>. A IA dá uma nota de 0 a 10 para cada uma.</p></div>}
+            {resultado.tipo === 'vazio' && (
+              <div className="campo aguardando">
+                <Icone nome="edital" grande />
+                <ol className="passos">
+                  <li><b>Busque:</b> escolha um segmento e clique em Buscar licitações.</li>
+                  <li><b>Compare:</b> a IA dá uma nota de 0 a 10 para cada uma.</li>
+                  <li><b>Pergunte sobre o edital:</b> escolha uma licitação e a IA responde sobre documentos, prazos e multas, mostrando a página.</li>
+                </ol>
+              </div>
+            )}
             {resultado.tipo === 'buscando' && <div className="campo aguardando"><Carga texto="Procurando licitações e dando as notas…" /></div>}
             {resultado.tipo === 'erro' && <div className="campo aguardando"><Icone nome="aviso" grande /><p>{resultado.texto}</p></div>}
             {resultado.tipo === 'pronto' && (resultado.licitacoes.length > 0

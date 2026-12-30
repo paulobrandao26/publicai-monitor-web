@@ -140,6 +140,9 @@ input.campo:focus, select.campo:focus, textarea.campo:focus { outline: 0; box-sh
 .painel-resultado { display: grid; min-width: 0; min-height: 15rem; scroll-margin-top: .75rem; }
 .aguardando { display: grid; place-content: center; justify-items: center; gap: 1.1rem; padding: 1.6rem; border-radius: 1.5rem; box-shadow: var(--baixo); text-align: center; }
 .aguardando p { max-width: 25rem; }
+.passos { display: grid; gap: .8rem; max-width: 27rem; text-align: left; counter-reset: passo; }
+.passos li { position: relative; padding-left: 2.6rem; counter-increment: passo; }
+.passos li::before { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--vivo); color: #fff; font-size: .9rem; font-weight: 800; content: counter(passo); }
 .carga { display: grid; gap: 1rem; width: min(21rem, 62vw); font-weight: 700; }
 .progresso { position: relative; height: 1rem; overflow: hidden; border-radius: 1rem; box-shadow: var(--baixo-p); }
 .progresso i { position: absolute; inset: 3px auto 3px 0; width: 42%; border-radius: 1rem; background: linear-gradient(90deg, #00c2a8, #2f6bff, #7a3dff, #ef3f78); animation: carregar 1.5s ease-in-out infinite alternate; }
