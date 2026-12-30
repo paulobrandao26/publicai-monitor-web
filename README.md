@@ -16,9 +16,10 @@ npm run dev
 
 | Arquivo | O que faz |
 |---|---|
-| `src/App.tsx` | Página, busca e lista de resultados |
-| `src/components/PerfilEmpresa.tsx` | Perfil da empresa e conexão com o Telegram |
-| `src/components/LicitacaoCard.tsx` | Cartão com valor, prazo, nota e link |
+| `src/App.tsx` | As duas telas e a barra de baixo |
+| `src/components/Buscar.tsx` | Tela inicial: barra de busca, e cada resposta abre em uma janela |
+| `src/components/Empresa.tsx` | Cadastro da empresa em 4 blocos e conexão com o Telegram |
+| `src/components/Alvo.tsx` | A nota da IA desenhada como um alvo |
 | `src/services/api.ts` | Chamadas para a API |
 
 O navegador guarda só o código do perfil. Não há login ainda.
