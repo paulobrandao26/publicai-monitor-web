@@ -59,7 +59,8 @@ textarea.campo { resize: none; }
 .campo::placeholder { color: #666; opacity: 1; }
 .janela .campo:focus-visible { outline: 2px solid #000080; outline-offset: -4px; }
 .filtros { display: grid; align-content: start; gap: .65rem; }
-.filtros .b95 { padding-inline: .8rem; }
+.filtros .botoes { gap: .4rem; }
+.filtros .b95 { flex: 1 1 auto; padding-inline: .5rem; }
 .filtros > label:not(.marcar) { display: grid; gap: .25rem; }
 .filtros fieldset { min-width: 0; padding: .35rem .7rem .6rem; border: 1px solid #808080; box-shadow: 1px 1px #fff, inset 1px 1px #fff; }
 .filtros legend { padding: 0 .3rem; }
